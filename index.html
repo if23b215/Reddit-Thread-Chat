@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reddit Thread Chat Add-on</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="mark" aria-hidden="true">R</div>
+        <div>
+          <p class="eyebrow">Firefox add-on</p>
+          <h1>Reddit Thread Chat</h1>
+          <p class="lede">
+            Load it as a temporary Firefox add-on, open a Reddit comment thread, and the add-on turns
+            scraped comments into a live chat panel. No developer credentials are needed.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Install In Firefox</h2>
+          <ol>
+            <li>Open `about:debugging#/runtime/this-firefox`.</li>
+            <li>Choose `Load Temporary Add-on...`.</li>
+            <li>Select `C:\Users\Jan\Documents\ticker\manifest.json`.</li>
+          </ol>
+        </article>
+
+        <article class="panel">
+          <h2>Use</h2>
+          <ol>
+            <li>Open a Reddit post with comments.</li>
+            <li>Click the Thread Chat button in the lower-right corner.</li>
+            <li>Drag the chat corner to resize it and use Delay to pace batches.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="panel wide">
+        <h2>How It Works</h2>
+        <p>
+          The content script reads comment elements from the page you are viewing and asks the
+          extension background script to fetch the matching old.reddit HTML page. It parses that HTML,
+          tracks already-seen top-level comment IDs, and appends new comments to the overlay. Large
+          bursts of 20 or more comments are flushed immediately.
+        </p>
+      </section>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>

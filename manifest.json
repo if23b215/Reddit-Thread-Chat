@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Thread Chat",
+  "version": "1.0.0",
+  "description": "Turns a Reddit comment thread into a chat overlay by scraping pages visible to the browser.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://reddit.com/*",
+    "https://www.reddit.com/*",
+    "https://old.reddit.com/*",
+    "https://new.reddit.com/*",
+    "https://sh.reddit.com/*"
+  ],
+  "background": {
+    "scripts": ["extension/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://reddit.com/r/*/comments/*",
+        "https://www.reddit.com/r/*/comments/*",
+        "https://old.reddit.com/r/*/comments/*",
+        "https://new.reddit.com/r/*/comments/*",
+        "https://sh.reddit.com/r/*/comments/*"
+      ],
+      "js": ["extension/content.js"],
+      "css": ["extension/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Reddit Thread Chat"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "reddit-thread-chat@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
